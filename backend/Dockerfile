@@ -20,4 +20,4 @@ EXPOSE 8080
 
 COPY --from=build /app/target/*.jar app.jar
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-Xms128m", "-Xmx320m", "-XX:MaxMetaspaceSize=128m", "-jar", "app.jar"]

@@ -23,7 +23,8 @@ public class SecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final String corsOrigins;
 
-    public SecurityConfig(JwtAuthFilter jwtAuthFilter, @Value("${app.cors.origins}") String corsOrigins) {
+    public SecurityConfig(JwtAuthFilter jwtAuthFilter,
+                          @Value("${app.cors.origins:http://localhost:5173,http://localhost:3000}") String corsOrigins) {
         this.jwtAuthFilter = jwtAuthFilter;
         this.corsOrigins = corsOrigins;
     }

@@ -15,8 +15,8 @@ public class JwtService {
     private final SecretKey key;
     private final long expirationMs;
 
-    public JwtService(@Value("${app.jwt.secret}") String secret,
-                      @Value("${app.jwt.expiration-ms}") long expirationMs) {
+    public JwtService(@Value("${app.jwt.secret:change-this-secret-in-production-narsiconnect-2026-local-dev-key}") String secret,
+                      @Value("${app.jwt.expiration-ms:604800000}") long expirationMs) {
         // Ensure key is long enough for HS256
         String padded = secret.length() < 32 ? secret + "0".repeat(32 - secret.length()) : secret;
         this.key = Keys.hmacShaKeyFor(padded.getBytes(StandardCharsets.UTF_8));

@@ -16,7 +16,7 @@ import java.util.UUID;
 public class FileController {
     private final Path uploadDir;
 
-    public FileController(@Value("${app.upload.dir}") String uploadDir) throws IOException {
+    public FileController(@Value("${app.upload.dir:./uploads}") String uploadDir) throws IOException {
         this.uploadDir = Path.of(uploadDir).toAbsolutePath().normalize();
         Files.createDirectories(this.uploadDir);
     }

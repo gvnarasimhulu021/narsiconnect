@@ -9,7 +9,7 @@ import java.nio.file.Path;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    @Value("${app.upload.dir}")
+    @Value("${app.upload.dir:./uploads}")
     private String uploadDir;
 
     @Override

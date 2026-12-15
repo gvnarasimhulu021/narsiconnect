@@ -27,7 +27,7 @@ public class AuthController {
 
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService,
                           @Value("${app.admin.handle:admin@gmail.com}") String adminHandle,
-                          @Value("${app.admin.password:admin@123}") String adminPassword) {
+                          @Value("${app.admin.password:}") String adminPassword) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
